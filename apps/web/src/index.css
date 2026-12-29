@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 44 45% 96%;
+    --foreground: 160 30% 11%;
+    --card: 45 60% 99%;
+    --card-foreground: 160 30% 11%;
+    --popover: 45 60% 99%;
+    --popover-foreground: 160 30% 11%;
+    --primary: 160 72% 23%;
+    --primary-foreground: 45 60% 98%;
+    --secondary: 145 30% 90%;
+    --secondary-foreground: 160 45% 16%;
+    --muted: 90 18% 91%;
+    --muted-foreground: 160 10% 36%;
+    --accent: 145 32% 90%;
+    --accent-foreground: 160 50% 15%;
+    --highlight: 38 92% 55%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 45 60% 98%;
+    --border: 80 16% 84%;
+    --input: 80 14% 78%;
+    --ring: 160 72% 28%;
+    --radius: 0.9rem;
+    --chart-1: #12805a;
+  }
+  .dark {
+    --background: 162 28% 7%;
+    --foreground: 45 35% 94%;
+    --card: 162 24% 10%;
+    --card-foreground: 45 35% 94%;
+    --popover: 162 24% 11%;
+    --popover-foreground: 45 35% 94%;
+    --primary: 152 52% 58%;
+    --primary-foreground: 162 60% 8%;
+    --secondary: 160 18% 18%;
+    --secondary-foreground: 45 35% 94%;
+    --muted: 160 16% 16%;
+    --muted-foreground: 140 10% 68%;
+    --accent: 160 20% 19%;
+    --accent-foreground: 45 35% 94%;
+    --highlight: 40 92% 62%;
+    --destructive: 0 80% 68%;
+    --destructive-foreground: 162 40% 8%;
+    --border: 160 14% 21%;
+    --input: 160 14% 27%;
+    --ring: 152 52% 58%;
+    --chart-1: #4cc38f;
+  }
+}
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; font-feature-settings: "rlig" 1, "calt" 1; }
+}
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
