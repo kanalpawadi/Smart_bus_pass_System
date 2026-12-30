@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { InstallApp } from "@/components/InstallApp";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import type { Role } from "@/lib/database.types";
@@ -35,9 +36,9 @@ export function Layout() {
     <div className="min-h-dvh bg-background">
       <Sidebar role={profile.role} />
       <MobileSidebar role={profile.role} isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
-      <TopNav profile={profile} onMenuToggle={() => setMenuOpen(true)} />
-      <main className="px-4 pb-24 pt-6 lg:pb-10 lg:pl-[16.5rem] lg:pr-6"><div key={location.pathname} className="mx-auto max-w-6xl animate-slide-up"><Outlet /></div></main>
-      <BottomNav role={profile.role} />
+      <TopNav profile={profile} />
+      <main className="pb-[calc(6rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-5 lg:pb-10 lg:pt-6 lg:pl-[16.5rem] lg:pr-6"><InstallApp /><div key={location.pathname} className="mx-auto max-w-6xl animate-slide-up"><Outlet /></div></main>
+      <BottomNav role={profile.role} onMore={() => setMenuOpen(true)} />
     </div>
   );
 }

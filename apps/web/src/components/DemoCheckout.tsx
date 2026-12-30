@@ -39,7 +39,7 @@ export function DemoCheckout({ amount, description, onPay, onDone, onCancel }: {
 
   return (
     <Dialog open onOpenChange={(open) => { if (!open && !busy) onCancel(); }}>
-      <DialogContent className="max-w-md gap-0 overflow-hidden p-0 [&>button]:text-white">
+      <DialogContent className="max-w-md gap-0 overflow-x-hidden p-0 max-sm:pb-[env(safe-area-inset-bottom)] [&>button]:text-white">
         <div className="flex items-center gap-3 bg-[#106549] px-5 py-4 text-white">
           <span className="grid h-11 w-11 place-items-center rounded-lg bg-white/15"><BusFront className="h-6 w-6" /></span>
           <div className="min-w-0 flex-1">

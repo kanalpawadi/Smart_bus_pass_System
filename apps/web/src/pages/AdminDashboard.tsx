@@ -25,13 +25,13 @@ export default function AdminDashboard() {
           </div>
           <section>
             <h2 className="mb-3 font-medium">Seats by route</h2>
-            <Table head={["Route", "Taken", "Left"]}>
+            <Table keep head={["Route", "Taken", "Left"]}>
               {s.routes.map((r, i) => {
                 const taken = r.total_seats - r.seats_left;
                 return (
                   <tr key={r.id}>
                     <td>{r.name} <span className="text-muted-foreground">({r.code})</span></td>
-                    <td className="min-w-48"><div className="flex items-center gap-3"><div className="h-2 flex-1 overflow-hidden rounded bg-muted"><div className="h-full origin-left animate-grow rounded bg-primary transition-[width] duration-700" style={{ animationDelay: `${300 + i * 100}ms`, width: `${(100 * taken) / Math.max(1, r.total_seats)}%` }} /></div><span className="tabular-nums">{taken} of {r.total_seats}</span></div></td>
+                    <td className="sm:min-w-48"><div className="flex items-center gap-3"><div className="h-2 min-w-8 flex-1 overflow-hidden rounded bg-muted"><div className="h-full origin-left animate-grow rounded bg-primary transition-[width] duration-700" style={{ animationDelay: `${300 + i * 100}ms`, width: `${(100 * taken) / Math.max(1, r.total_seats)}%` }} /></div><span className="whitespace-nowrap tabular-nums">{taken} of {r.total_seats}</span></div></td>
                     <td className="tabular-nums">{r.seats_left}</td>
                   </tr>
                 );

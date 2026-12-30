@@ -56,7 +56,7 @@ export default function AdminReports() {
               </ResponsiveContainer>
             </div>
           </CardContent></Card>
-          <Table head={["Month", "Payments", "Collected"]}>{[...rows].reverse().map((m) => <tr key={m.month}><td>{monthName(m.month)}</td><td className="tabular-nums">{m.payments}</td><td className="tabular-nums">{formatMoney(m.amount_paise)}</td></tr>)}</Table>
+          <Table keep head={["Month", "Payments", "Collected"]}>{[...rows].reverse().map((m) => <tr key={m.month}><td>{monthName(m.month)}</td><td className="tabular-nums">{m.payments}</td><td className="tabular-nums">{formatMoney(m.amount_paise)}</td></tr>)}</Table>
         </div>
       )}</QueryView>
     </>

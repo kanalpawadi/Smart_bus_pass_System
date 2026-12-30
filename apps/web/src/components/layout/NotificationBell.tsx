@@ -21,7 +21,7 @@ export function NotificationBell() {
   });
   return (
     <Popover.Root onOpenChange={(open) => { if (!open && unread) markRead.mutate(); }}>
-      <Popover.Trigger className="relative rounded-md p-2 text-muted-foreground hover:bg-accent" aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}>
+      <Popover.Trigger className="relative rounded-full p-2.5 text-white/90 hover:bg-white/15 lg:text-muted-foreground lg:hover:bg-accent" aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}>
         <Bell className="h-5 w-5" />
         {unread > 0 && <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground">{unread}</span>}
       </Popover.Trigger>

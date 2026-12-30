@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PAGE_SIZE } from "@/lib/queries";
 import type { StatusInfo } from "@/lib/status";
+import { cn } from "@/lib/utils";
 
 export function PageHeader({ title, description, children }: { title: string; description?: string; children?: React.ReactNode }) {
   React.useEffect(() => { document.title = `${title} · Bus Pass`; }, [title]);
@@ -39,14 +40,21 @@ export function QueryView<T>({ query, children }: { query: UseQueryResult<T>; ch
 
 export const Empty = ({ children }: { children: React.ReactNode }) => <p className="py-10 text-center text-sm text-muted-foreground">{children}</p>;
 
-export function Table({ head, children }: { head: string[]; children: React.ReactNode }) {
+type Parent = React.ReactElement<{ children?: React.ReactNode }>;
+
+/** Rows become cards on phones and tablets. With keep, a small table stays a table. */
+export function Table({ head, keep, children }: { head: string[]; keep?: boolean; children: React.ReactNode }) {
+  // Explicit roles, because turning rows into cards would otherwise hide the table from screen readers.
+  const rows = keep ? children : React.Children.map(children, (row) => React.isValidElement(row) ? React.cloneElement(row as Parent, { role: "row" } as object,
+    React.Children.toArray((row as Parent).props.children).map((cell, i) => React.isValidElement(cell)
+      ? React.cloneElement(cell as Parent, { role: "cell", "data-label": head[i] } as object, <div>{(cell as Parent).props.children}</div>) : cell)) : row);
   return (
-    <div className="overflow-x-auto rounded-lg border bg-card">
-      <table className="w-full text-sm [&_td]:px-4 [&_td]:py-3 [&_tbody_tr]:border-t [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-accent/50">
+    <div className={keep ? "overflow-x-auto rounded-lg border bg-card" : "lg:overflow-x-auto lg:rounded-lg lg:border lg:bg-card"}>
+      <table role="table" className={cn("w-full text-sm [&_td]:px-3 [&_td]:py-3 sm:[&_td]:px-4 [&_tbody_tr]:border-t [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-accent/50", !keep && "stack-table")}>
         <thead className="bg-muted/50 text-left text-muted-foreground">
-          <tr>{head.map((h) => <th key={h} className="whitespace-nowrap px-4 py-2.5 font-medium">{h || <span className="sr-only">Actions</span>}</th>)}</tr>
+          <tr role="row">{head.map((h) => <th key={h} role="columnheader" className="whitespace-nowrap px-3 py-2.5 font-medium sm:px-4">{h || <span className="sr-only">Actions</span>}</th>)}</tr>
         </thead>
-        <tbody>{children}</tbody>
+        <tbody role="rowgroup">{rows}</tbody>
       </table>
     </div>
   );
