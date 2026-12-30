@@ -84,12 +84,29 @@ test("faculty approve it", async ({ page }) => {
 test("the student cancels, fails, then pays, and downloads the pass", async ({ page }) => {
   await signIn(page, "student");
   await page.getByRole("link", { name: /^Pay/ }).first().click();
-  await page.getByRole("button", { name: "Pay with Razorpay" }).click();
-  await page.getByRole("button", { name: "Cancel" }).click();
+  // Run with VITE_PAYMENTS=razorpay to take the Razorpay path instead of the dummy checkout.
+  const razorpay = process.env.VITE_PAYMENTS === "razorpay";
+  const open = page.getByRole("button", { name: razorpay ? "Pay with Razorpay" : "Pay now" });
+  await open.click();
+  await page.getByRole("button", { name: razorpay ? "Cancel" : "Close" }).click();
   await expect(page.getByText("Payment not completed")).toBeVisible();
-  await page.getByRole("button", { name: "Pay with Razorpay" }).click();
+  await open.click();
+  if (!razorpay) {
+    await page.getByRole("button", { name: "Netbanking" }).click();
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: "test-results/shots/checkout.png" });
+  }
   await page.getByRole("button", { name: "Simulate a failed payment" }).click();
-  await page.getByRole("button", { name: "Pay", exact: true }).click();
+  if (!razorpay) {
+    await expect(page.getByText("Payment failed")).toBeVisible();
+    await page.getByRole("button", { name: "Try again" }).click();
+  }
+  await page.getByRole("button", { name: razorpay ? "Pay" : /^Pay ₹/, exact: razorpay }).click();
+  if (!razorpay) {
+    await expect(page.getByText("Payment successful")).toBeVisible();
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: "test-results/shots/checkout-done.png" });
+  }
   await expect(page).toHaveURL(/my-pass/);
   const image = page.getByAltText("Pass QR code");
   await expect(image).toBeVisible();

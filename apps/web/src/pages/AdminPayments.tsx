@@ -3,6 +3,7 @@ import { Empty, PageHeader, Pager, QueryView, StatusBadge, Table } from "@/compo
 import { Select } from "@/components/ui/select";
 import type { Application, Payment, Profile, Route } from "@/lib/database.types";
 import { usePage } from "@/lib/queries";
+import { razorpayOn } from "@/lib/razorpay";
 import { paymentStatus } from "@/lib/status";
 import { supabase } from "@/lib/supabase";
 import { formatDateTimeIN, formatMoney, fullName } from "@/lib/utils";
@@ -19,12 +20,12 @@ export default function AdminPayments() {
   });
   return (
     <>
-      <PageHeader title="Payments" description="Make refunds in the Razorpay dashboard. A full refund cancels the pass here.">
+      <PageHeader title="Payments" description={razorpayOn ? "Make refunds in the Razorpay dashboard. A full refund cancels the pass here." : "Demo payments: no real money has been taken."}>
         <Select aria-label="Status" className="w-44" value={status} onChange={(e) => { setStatus(e.target.value); setPage(0); }}><option value="">All payments</option>{Object.entries(paymentStatus).map(([v, s]) => <option key={v} value={v}>{s.label}</option>)}</Select>
       </PageHeader>
       <QueryView query={query}>{({ rows, total }) => rows.length === 0 ? <Empty>No payments here.</Empty> : (
         <>
-          <Table head={["Date", "Student", "Route", "Amount", "Status", "Razorpay ID"]}>
+          <Table head={["Date", "Student", "Route", "Amount", "Status", "Payment ID"]}>
             {rows.map((p) => (
               <tr key={p.id}>
                 <td className="whitespace-nowrap">{formatDateTimeIN(p.created_at)}</td><td>{fullName(p.applications.student)}<span className="block text-xs text-muted-foreground">{p.applications.student.student_id}</span></td><td>{p.applications.routes.name}</td>

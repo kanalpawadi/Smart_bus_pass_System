@@ -1,5 +1,8 @@
 const CHECKOUT_URL = import.meta.env.VITE_RAZORPAY_CHECKOUT_URL || "https://checkout.razorpay.com/v1/checkout.js";
 
+/** Off until Razorpay is set up: students then use the dummy checkout. */
+export const razorpayOn = import.meta.env.VITE_PAYMENTS === "razorpay";
+
 export interface RazorpayResponse { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }
 interface RazorpayOptions {
   key: string; amount: number; currency: string; name: string; description: string; order_id: string;

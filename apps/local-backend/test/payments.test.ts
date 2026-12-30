@@ -76,3 +76,18 @@ test("a full refund revokes the pass, a partial one does not", async () => {
   await webhook("refund.processed", { ...entity, amount_refunded: o.amount });
   expect((await w.conductor.rpc("verify_pass", { p_code: pass.token })).data.status).toBe("revoked");
 });
+
+test("a demo payment issues one pass, only for one's own approved application", async () => {
+  const pay = (who: World["student"], id: string) => who.rpc("pay_demo", { p_application_id: id });
+  const { data: app } = await submit(w, w.student);
+  expect((await pay(w.student, app.id)).error).not.toBeNull(); // not approved yet
+  await w.admin.rpc("review_application", { p_application_id: app.id, p_status: "approved" });
+  for (const who of [w.student2, w.admin, w.anon]) expect((await pay(who, app.id)).error).not.toBeNull();
+  const { data: passId, error } = await pay(w.student, app.id);
+  expect(error).toBeNull();
+  expect((await pay(w.student, app.id)).error).not.toBeNull(); // already paid
+  expect((await w.student.from("passes").select("id")).data).toEqual([{ id: passId }]);
+  const { data: payment } = await w.student.from("payments").select("status, amount_paise, razorpay_payment_id").single();
+  expect(payment).toMatchObject({ status: "captured", amount_paise: app.fee_paise });
+  expect(payment!.razorpay_payment_id).toMatch(/^pay_demo_/);
+});
